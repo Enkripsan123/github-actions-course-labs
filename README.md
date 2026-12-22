@@ -11,6 +11,7 @@ Tested: December 2026, `ubuntu-latest` runner image.
 | Folder | Section |
 |---|---|
 | 00-setup | 0. Welcome and free lab setup |
+| 01-git-basics | 1. Git and GitHub you need |
 | 02-first-workflow | 2. Your first workflow |
 | 03-triggers | 3. Triggers and events |
 | 04-workflow-structure | 4. Workflow structure |

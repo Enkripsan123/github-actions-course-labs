@@ -1,0 +1,2 @@
+Hello from the GitHub Actions course!
+My name is:

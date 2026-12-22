@@ -1,0 +1,18 @@
+# Lesson 1.4: read this file line by line. It is a practice file, not an active workflow
+# (only files inside .github/workflows/ run).
+name: YAML practice
+
+on:
+  push:
+    branches: [main, release]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say hello
+        run: echo "Hello"
+      - name: Two commands
+        run: |
+          echo "Line one"
+          echo "Line two"
