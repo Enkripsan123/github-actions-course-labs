@@ -1,2 +1,4 @@
 Hello from the GitHub Actions course!
 My name is:
+Sanjaya
+Hello, GitHub Actions!
