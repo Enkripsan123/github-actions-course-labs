@@ -1,0 +1,25 @@
+name: PR activity
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled, closed]
+
+permissions:
+  contents: read
+
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show the activity
+        env:
+          ACTIVITY: ${{ github.event.action }}
+        run: echo "Pull request activity - $ACTIVITY"
+
+  after-merge:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Celebrate the merge
+        run: echo "This pull request was merged."
