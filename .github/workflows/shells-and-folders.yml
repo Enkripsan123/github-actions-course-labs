@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
+        shell: bash
         working-directory: 02-first-workflow/start
     steps:
       - name: Get the code
