@@ -32,3 +32,5 @@ Tested: December 2026, `ubuntu-latest` runner image.
 I am learning GitHub Actions.
 
 I am practicing in my own fork.
+
+Pull requests are fun to practice.
