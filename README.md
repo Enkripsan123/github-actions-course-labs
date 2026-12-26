@@ -36,3 +36,5 @@ I am practicing in my own fork.
 Pull requests are fun to practice.
 
 Everyone is welcome here.
+
+This line only fixes a spelling mistake.
