@@ -29,7 +29,7 @@ jobs:
           pwd
           ls
       - name: Check a file and save the result
-        run: node --check missing.js | tee result.txt
+        run: node --check shop.js | tee result.txt
       - name: Run a little Python
         shell: python
         run: print("Hello from Python")
