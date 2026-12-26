@@ -1,0 +1,23 @@
+name: After Shop CI
+
+on:
+  workflow_run:
+    workflows: [Shop CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  passed:
+    if: github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Shop CI passed. We could publish a test version now."
+
+  failed:
+    if: github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Shop CI failed. We could tell the team now."
