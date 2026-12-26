@@ -1,0 +1,37 @@
+name: Prepare release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, for example 1.2.0'
+        type: string
+        required: true
+      target:
+        description: 'Where should it go?'
+        type: choice
+        options:
+          - staging
+          - production
+        default: staging
+        required: true
+      dry_run:
+        description: 'Practice only, change nothing'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show the plan
+        env:
+          VERSION: ${{ inputs.version }}
+          TARGET: ${{ inputs.target }}
+        run: echo "Release $VERSION to $TARGET"
+      - name: Release the shop
+        if: ${{ !inputs.dry_run }}
+        run: echo "This is where the real release would happen."
