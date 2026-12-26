@@ -38,6 +38,7 @@ jobs:
         run: node --check shop.js
 
   package:
+    needs: [test, syntax]
     runs-on: ubuntu-latest
     steps:
       - name: Get the code
