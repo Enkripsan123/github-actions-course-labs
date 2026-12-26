@@ -1,0 +1,52 @@
+name: Job contexts
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/job-contexts.yml'
+
+permissions: {}
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    outputs:
+      total: ${{ steps.orders.outputs.total }}
+    steps:
+      - name: Count the orders
+        id: orders
+        run: echo "total=13" >> "$GITHUB_OUTPUT"
+      - name: Read the step
+        env:
+          TOTAL: ${{ steps.orders.outputs.total }}
+          OUTCOME: ${{ steps.orders.outcome }}
+          CONCLUSION: ${{ steps.orders.conclusion }}
+        run: |
+          echo "Orders: $TOTAL"
+          echo "Outcome: $OUTCOME; conclusion: $CONCLUSION"
+      - name: Read the job
+        env:
+          STATUS: ${{ job.status }}
+        run: |
+          echo "Job status so far: $STATUS"
+
+  report:
+    needs: count
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        language: [English, Nepali]
+    steps:
+      - name: Read the previous job
+        env:
+          TOTAL: ${{ needs.count.outputs.total }}
+          RESULT: ${{ needs.count.result }}
+        run: |
+          echo "Count job: $RESULT; orders: $TOTAL"
+      - name: Read my own copy
+        env:
+          LANGUAGE: ${{ matrix.language }}
+          INDEX: ${{ strategy.job-index }}
+          COPIES: ${{ strategy.job-total }}
+        run: echo "$LANGUAGE report; index $INDEX; total $COPIES"

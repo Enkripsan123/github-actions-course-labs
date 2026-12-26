@@ -1,0 +1,47 @@
+name: Read contexts
+
+on:
+  workflow_dispatch:
+    inputs:
+      customer:
+        description: 'Customer name (demo only)'
+        type: string
+        default: Maya
+  push:
+    paths:
+      - '.github/workflows/read-contexts.yml'
+
+permissions: {}
+
+env:
+  SHOP_NAME: Tiny Shop
+
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - name: About the run
+        env:
+          EVENT: ${{ github.event_name }}
+          PERSON: ${{ github.actor }}
+        run: echo "$PERSON started this run with $EVENT"
+      - name: About the machine
+        env:
+          SYSTEM: ${{ runner.os }}
+          CHIP: ${{ runner.arch }}
+        run: echo "Runner - $SYSTEM on $CHIP"
+      - name: Our own values
+        env:
+          SHOP: ${{ env.SHOP_NAME }}
+          CITY: ${{ vars.SHOP_CITY }}
+        run: echo "$SHOP is in $CITY"
+      - name: Value from the form
+        env:
+          CUSTOMER: ${{ inputs.customer }}
+        run: |
+          printf 'Customer: [%q]\n' "$CUSTOMER"
+      - name: Mistyped variable
+        env:
+          CITY: ${{ vars.SHOP_CTIY }}
+        run: |
+          echo "City: [$CITY]"
