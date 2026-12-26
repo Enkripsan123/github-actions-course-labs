@@ -1,0 +1,30 @@
+name: Time and queues
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/time-and-queues.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check an optional website
+        id: website
+        continue-on-error: true
+        run: curl --fail --max-time 5 https://shop.example.invalid
+      - name: Show both results
+        run: |
+          echo "Outcome: ${{ steps.website.outcome }}"
+          echo "Conclusion: ${{ steps.website.conclusion }}"
+      - name: Run a slow check
+        run: sleep 90
