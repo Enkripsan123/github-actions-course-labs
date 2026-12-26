@@ -2,7 +2,7 @@ name: Nightly shop check
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '17 2 * * *'
       timezone: 'Asia/Kathmandu'
   workflow_dispatch:
 
