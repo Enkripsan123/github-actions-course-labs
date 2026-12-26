@@ -30,3 +30,5 @@ Tested: December 2026, `ubuntu-latest` runner image.
 | 17-projects | 17. Real-world projects |
 | 20-capstone | 20. Capstone: developer laptop to production |
 I am learning GitHub Actions.
+
+I am practicing in my own fork.

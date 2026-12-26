@@ -1,3 +1,4 @@
+// Online shop example for our course
 const dayjs = require("dayjs");
 
 // Add up the cart: price x quantity for every item.
