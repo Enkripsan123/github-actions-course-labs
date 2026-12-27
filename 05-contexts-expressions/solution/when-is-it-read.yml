@@ -1,0 +1,22 @@
+name: When is it read
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/when-is-it-read.yml'
+
+permissions: {}
+
+jobs:
+  sell:
+    if: vars.SHOP_OPEN == 'yes'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Two ways to read a value
+        env:
+          ITEM: Notebook
+        run: |
+          ITEM="Pen"
+          echo "The expression says ${{ env.ITEM }}"
+          echo "The shell says $ITEM"

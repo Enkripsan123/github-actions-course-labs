@@ -1,0 +1,29 @@
+name: Trigger filters
+
+on:
+  push:
+    branches:
+      - main
+      - 'releases/**'
+    tags:
+      - 'v*'
+    paths:
+      - '02-first-workflow/start/**'
+      - '.github/workflows/trigger-filters.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '02-first-workflow/start/**'
+      - '.github/workflows/trigger-filters.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show what started this run
+        run: |
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "Ref: $GITHUB_REF"

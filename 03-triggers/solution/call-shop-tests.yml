@@ -1,0 +1,11 @@
+name: Call shop tests
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    uses: ./.github/workflows/shop-tests.yml

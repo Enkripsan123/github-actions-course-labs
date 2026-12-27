@@ -1,0 +1,33 @@
+name: Log messages
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/log-messages.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  messages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+      - name: Leave a notice
+        run: echo "::notice title=Shop::The shop check has started"
+      - name: Leave a warning on a line
+        run: echo "::warning file=02-first-workflow/start/shop.js,line=14,title=Return policy::Is 14 days still correct?"
+      - name: Fold a long list
+        run: |
+          echo "::group::All files in the shop"
+          ls -l 02-first-workflow/start
+          echo "::endgroup::"
+      - name: Hide a value
+        run: |
+          code="demo-$RANDOM"
+          echo "::add-mask::$code"
+          echo "The code is $code"
+      - name: Leave an error
+        run: echo "::error title=Shop::This is only a message"

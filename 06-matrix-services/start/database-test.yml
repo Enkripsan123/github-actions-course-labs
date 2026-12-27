@@ -1,0 +1,43 @@
+name: Database test
+
+on:
+  push:
+    paths:
+      - '.github/workflows/database-test.yml'
+
+permissions: {}
+
+jobs:
+  orders:
+    runs-on: ubuntu-26.04
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: practice-only
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: '15432'
+      PGUSER: postgres
+      PGDATABASE: postgres
+      PGPASSWORD: practice-only
+      PGCONNECT_TIMEOUT: '5'
+    steps:
+      - name: Check the client
+        run: psql --version
+      - name: Save two orders
+        run: |
+          psql -v ON_ERROR_STOP=1 -c "CREATE TABLE orders (item text, price int)"
+          psql -v ON_ERROR_STOP=1 -c "INSERT INTO orders VALUES ('Notebooks', 10), ('Pens', 3)"
+      - name: Read the orders
+        run: psql -c "SELECT * FROM orders ORDER BY item"
+      - name: Check the total
+        run: |
+          total=$(psql -t -A -c "SELECT sum(price) FROM orders")
+          echo "Total: $total"
+          [ "$total" = "13" ]
