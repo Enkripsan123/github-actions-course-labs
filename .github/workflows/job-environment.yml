@@ -34,6 +34,7 @@ jobs:
           echo '#!/bin/bash' > "$HOME/shop-tools/shop-hello"
           echo 'echo "Hello from Tiny Shop $SHOP_VERSION"' >> "$HOME/shop-tools/shop-hello"
           chmod +x "$HOME/shop-tools/shop-hello"
+          echo "$HOME/shop-tools" >> "$GITHUB_PATH"
       - name: Run the tool
         run: shop-hello
 
