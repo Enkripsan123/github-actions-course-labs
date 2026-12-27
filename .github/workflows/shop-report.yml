@@ -27,11 +27,7 @@ jobs:
       - run: npm ci
       - name: Test the shop
         id: test
-        env:
-          ATTEMPT: ${{ github.run_attempt }}
-        run: |
-          npm test 2>&1 | tee test-log.txt
-          if [ "$ATTEMPT" = "1" ]; then echo "Practice failure"; exit 1; fi
+        run: npm test 2>&1 | tee test-log.txt
       - name: Write the report
         if: always()
         env:
