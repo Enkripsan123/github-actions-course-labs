@@ -1,0 +1,42 @@
+name: Matrix results
+
+on:
+  push:
+    paths:
+      - '.github/workflows/matrix-results.yml'
+
+permissions: {}
+
+jobs:
+  test:
+    name: Shop on Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24, 26]
+    steps:
+      - name: Simulate contact with a payment service
+        env:
+          NODE: ${{ matrix.node }}
+          ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          echo "Node $NODE, attempt $ATTEMPT"
+          if [ "$NODE" = "24" ] && [ "$ATTEMPT" = "1" ]; then
+            echo "::error::Simulated payment service timeout"
+            exit 1
+          fi
+          echo "Simulated payment service responded"
+
+  all-tests:
+    name: All tests passed
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the matrix result
+        env:
+          RESULT: ${{ needs.test.result }}
+        run: |
+          echo "The matrix finished with: $RESULT"
+          [ "$RESULT" = "success" ]
