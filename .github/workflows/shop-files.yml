@@ -29,10 +29,29 @@ jobs:
         run: npm test 2>&1 | tee "$RUNNER_TEMP/test-report.txt"
       - name: Pack the shop
         run: npm pack
+      - name: Upload the package
+        uses: actions/upload-artifact@v7
+        with:
+          name: shop-package
+          path: 02-first-workflow/start/tiny-shop-1.0.0.tgz
+          retention-days: 5
+          if-no-files-found: error
+      - name: Save the test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}/test-report.txt
+          archive: false
+          retention-days: 5
+          if-no-files-found: warn
 
   check:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - name: Download the package
+        uses: actions/download-artifact@v8
+        with:
+          name: shop-package
       - name: Look inside the package
         run: tar -tzf tiny-shop-1.0.0.tgz
