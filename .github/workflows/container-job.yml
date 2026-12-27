@@ -1,0 +1,51 @@
+name: Container job
+
+on:
+  push:
+    paths:
+      - '.github/workflows/container-job.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  shop:
+    runs-on: ubuntu-latest
+    container: node:26-bookworm
+    defaults:
+      run:
+        working-directory: 02-first-workflow/start
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Where are we
+        run: |
+          head -n 1 /etc/os-release
+          node --version
+      - name: Test the shop
+        run: |
+          npm ci
+          npm test
+      - name: Compare two words
+        run: '[[ "shop" == s* ]] && echo "It starts with s"'
+
+  database:
+    runs-on: ubuntu-latest
+    container: postgres:18
+    services:
+      orders-db:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: practice-only
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Ask the database
+        env:
+          PGPASSWORD: practice-only
+          PGCONNECT_TIMEOUT: '5'
+        run: psql -h orders-db -U postgres -d postgres -c "SELECT 'Hello from the database' AS message"
