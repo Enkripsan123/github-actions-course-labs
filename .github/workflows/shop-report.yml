@@ -1,0 +1,59 @@
+name: Shop report
+
+on:
+  push:
+    paths:
+      - '.github/workflows/shop-report.yml'
+      - '02-first-workflow/start/**'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: 02-first-workflow/start
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - run: npm ci
+      - name: Test the shop
+        id: test
+        env:
+          ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          npm test 2>&1 | tee test-log.txt
+          if [ "$ATTEMPT" = "1" ]; then echo "Practice failure"; exit 1; fi
+      - name: Write the report
+        env:
+          RESULT: ${{ steps.test.outcome || 'not run' }}
+          ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          {
+            echo "## Tiny Shop report"
+            echo ""
+            echo "| Check | Result |"
+            echo "| --- | --- |"
+            echo "| Test step | $RESULT |"
+            echo "| Attempt | $ATTEMPT |"
+            echo ""
+            echo "<details><summary>Recent test log</summary>"
+            echo ""
+            echo '~~~text'
+            if [ -f test-log.txt ]; then
+              tail -n 50 test-log.txt
+            else
+              echo "Test log not available"
+            fi
+            echo '~~~'
+            echo ""
+            echo "</details>"
+          } >> "$GITHUB_STEP_SUMMARY"
