@@ -35,8 +35,3 @@ jobs:
           NODE: ${{ matrix.node }}
           NOTE: ${{ matrix.note }}
         run: echo "$SYSTEM with Node $NODE [$NOTE]"
-      - name: Simulate a failure
-        if: matrix.node == 22
-        run: exit 1
-      - name: Simulate a slow test
-        run: sleep 30
