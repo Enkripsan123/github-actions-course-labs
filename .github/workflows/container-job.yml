@@ -28,6 +28,7 @@ jobs:
           npm ci
           npm test
       - name: Compare two words
+        shell: bash
         run: '[[ "shop" == s* ]] && echo "It starts with s"'
 
   database:
