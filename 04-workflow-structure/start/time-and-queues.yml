@@ -26,5 +26,5 @@ jobs:
         run: |
           echo "Outcome: ${{ steps.website.outcome }}"
           echo "Conclusion: ${{ steps.website.conclusion }}"
-      - name: Run the slow check
+      - name: Run a slow check
         run: sleep 90

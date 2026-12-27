@@ -9,7 +9,7 @@ You don't need to type the code from the videos. Copy it from here.
 | Shells and folders | `start/shells-and-folders.yml` | `solution/shells-and-folders.yml` |
 | Environment variables at three levels | `start/environment-levels.yml` | the same file |
 | Make your logs talk | `start/log-messages.yml` | the same file |
-| Time limits and queues | `start/time-and-queues.yml` | the same file |
+| Time limits and queues | `start/time-and-queues.yml` | `solution/time-and-queues.yml` |
 | Run steps at the same time | `start/parallel-steps.yml` | the same file |
 | Write it once: YAML anchors and aliases | `start/yaml-anchors.yml` | the same file |
 
