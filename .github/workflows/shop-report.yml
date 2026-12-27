@@ -33,6 +33,7 @@ jobs:
           npm test 2>&1 | tee test-log.txt
           if [ "$ATTEMPT" = "1" ]; then echo "Practice failure"; exit 1; fi
       - name: Write the report
+        if: always()
         env:
           RESULT: ${{ steps.test.outcome || 'not run' }}
           ATTEMPT: ${{ github.run_attempt }}
