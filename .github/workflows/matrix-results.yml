@@ -22,10 +22,6 @@ jobs:
           ATTEMPT: ${{ github.run_attempt }}
         run: |
           echo "Node $NODE, attempt $ATTEMPT"
-          if [ "$NODE" = "24" ] && [ "$ATTEMPT" = "1" ]; then
-            echo "::error::Simulated payment service timeout"
-            exit 1
-          fi
           echo "Simulated payment service responded"
 
   all-tests:
