@@ -22,19 +22,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 26
-          package-manager-cache: false
-      - name: Cache the npm downloads
-        id: npm-cache
-        uses: actions/cache@v6
-        with:
-          path: ~/.npm
-          key: tiny-shop-npm-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('02-first-workflow/start/package-lock.json') }}
-          restore-keys: |
-            tiny-shop-npm-v1-${{ runner.os }}-${{ runner.arch }}-
-      - name: Did we find it?
-        env:
-          HIT: ${{ steps.npm-cache.outputs.cache-hit }}
-        run: |
-          echo "Exact cache found: [$HIT]"
+          cache: npm
+          cache-dependency-path: 02-first-workflow/start/package-lock.json
       - run: npm ci
       - run: npm test
