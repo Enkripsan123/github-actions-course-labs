@@ -1,0 +1,49 @@
+name: Pass data
+
+on:
+  push:
+    paths:
+      - '.github/workflows/pass-data.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.shop.outputs.version }}
+      notes: ${{ steps.shop.outputs.notes }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - name: Read the version
+        id: shop
+        run: |
+          version=$(node -p "require('./02-first-workflow/start/package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          {
+            echo "notes<<END_OF_NOTES"
+            echo "Practice release notes"
+            echo "Tiny Shop version $version"
+            echo "END_OF_NOTES"
+          } >> "$GITHUB_OUTPUT"
+
+  announce:
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - name: Announce the release
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+          NOTES: ${{ needs.prepare.outputs.notes }}
+        run: |
+          test -n "$VERSION"
+          test -n "$NOTES"
+          echo "Tiny Shop version $VERSION is ready"
+          printf '%s\n' "$NOTES"
