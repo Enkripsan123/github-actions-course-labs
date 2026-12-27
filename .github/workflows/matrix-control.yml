@@ -1,0 +1,40 @@
+name: Matrix control
+
+on:
+  push:
+    paths:
+      - '.github/workflows/matrix-control.yml'
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [24, 26]
+        exclude:
+          - os: windows-latest
+            node: 24
+        include:
+          - os: ubuntu-latest
+            node: 26
+            note: newest version
+          - os: ubuntu-24.04
+            node: 22
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Show this combination
+        env:
+          SYSTEM: ${{ matrix.os }}
+          NODE: ${{ matrix.node }}
+          NOTE: ${{ matrix.note }}
+        run: echo "$SYSTEM with Node $NODE [$NOTE]"
+      - name: Simulate a failure
+        if: matrix.node == 22
+        run: exit 1
+      - name: Simulate a slow test
+        run: sleep 30
