@@ -26,7 +26,7 @@ gh run list -R YOUR_USERNAME/github-actions-course-labs --workflow shop-files.ym
 ## 3. List the artifacts of one run
 
 ```bash
-gh api repos/YOUR_USERNAME/github-actions-course-labs/actions/runs/RUN_ID/artifacts --jq '.artifacts[] | [.id, .name, .expires_at] | @tsv'
+gh api --paginate repos/YOUR_USERNAME/github-actions-course-labs/actions/runs/RUN_ID/artifacts --jq '.artifacts[] | [.id, .name, .expires_at] | @tsv'
 ```
 
 ## 4. Delete one artifact
