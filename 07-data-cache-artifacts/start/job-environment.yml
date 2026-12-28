@@ -1,0 +1,47 @@
+name: Job environment
+
+on:
+  push:
+    paths:
+      - '.github/workflows/job-environment.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  shop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - name: Save the version
+        run: |
+          version=$(node -p "require('./02-first-workflow/start/package.json').version")
+          echo "SHOP_VERSION=$version" >> "$GITHUB_ENV"
+          echo "In the same step: [$SHOP_VERSION]"
+          echo "Local variable: [$version]"
+      - name: Use the version
+        run: |
+          echo "In the next step: [$SHOP_VERSION]"
+      - name: Create a small tool
+        run: |
+          mkdir -p "$HOME/shop-tools"
+          echo '#!/bin/bash' > "$HOME/shop-tools/shop-hello"
+          echo 'echo "Hello from Tiny Shop $SHOP_VERSION"' >> "$HOME/shop-tools/shop-hello"
+          chmod +x "$HOME/shop-tools/shop-hello"
+      - name: Run the tool
+        run: shop-hello
+
+  another-job:
+    needs: shop
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Look for the version
+        run: |
+          echo "In another job: [$SHOP_VERSION]"
