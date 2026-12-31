@@ -1,0 +1,27 @@
+name: Debug the cart
+
+on:
+  push:
+    paths:
+      - '.github/workflows/debug-the-cart.yml'
+
+permissions: {}
+
+jobs:
+  cart:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Count the cart
+        env:
+          PRICE: 5
+          QUANTITY: 2
+        run: |
+          echo "::debug::The price is $PRICE"
+          echo "::debug::The quantity is $QUANTITY"
+          echo "Total: $((PRICE * QUANTITY))"
+
+      - name: Show more details
+        if: runner.debug == '1'
+        run: |
+          echo "Runner image: $ImageOS $ImageVersion"
+          df -h /
