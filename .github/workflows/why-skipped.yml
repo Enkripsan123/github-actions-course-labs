@@ -26,7 +26,7 @@ jobs:
 
   package:
     needs: test
-    if: github.event_name == 'push' && github.ref == 'troubleshooting'
+    if: github.event_name == 'push' && github.ref_name == 'troubleshooting'
     runs-on: ubuntu-latest
     steps:
       - name: Pack the shop
