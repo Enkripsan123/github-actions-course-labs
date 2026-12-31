@@ -1,0 +1,22 @@
+name: Broken file
+
+on:
+  push:
+    paths:
+      - '.github/workflows/broken-file.yml'
+
+permissions: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test the shop
+        run: echo "All tests passed"
+
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pack the shop
+        run: echo "The shop is packed"

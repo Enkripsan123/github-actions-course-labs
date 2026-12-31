@@ -26,3 +26,4 @@ if (require.main === module) {
   console.log("Total: $" + cartTotal(cart));
   console.log("Return by: " + returnBy("2027-01-20"));
 }
+// Troubleshooting practice

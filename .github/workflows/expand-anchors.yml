@@ -1,0 +1,19 @@
+name: Expand anchors
+
+on:
+  push:
+    paths:
+      - '.github/workflows/expand-anchors.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Show the file without anchors
+        run: yq 'explode(.)' .github/workflows/yaml-anchors.yml
