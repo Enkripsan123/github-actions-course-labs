@@ -2,9 +2,10 @@ name: Shop watch
 
 on:
   push:
-    branches: [main]
+    branches: [main, troubleshooting]
     paths:
       - '02-first-workflow/start/**'
+      - '.github/workflows/shop-watch.yml'
 
 permissions: {}
 
