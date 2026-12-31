@@ -9,7 +9,7 @@ permissions: {}
 
 jobs:
   test:
-    runs_on: ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Test the shop
         run: echo "All tests passed"
