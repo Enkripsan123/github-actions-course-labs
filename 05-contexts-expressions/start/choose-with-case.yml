@@ -1,0 +1,33 @@
+name: Choose with case
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/choose-with-case.yml'
+
+permissions: {}
+
+jobs:
+  choose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Choose the shop
+        env:
+          TARGET: >-
+            ${{ case(
+              github.ref == 'refs/heads/main', 'live shop',
+              startsWith(github.ref, 'refs/heads/release/'), 'test shop',
+              'practice shop'
+            ) }}
+        run: echo "We would update the $TARGET"
+      - name: The old approach
+        env:
+          MESSAGE: ${{ github.ref_name == 'contexts' && '' || 'Default message' }}
+        run: |
+          echo "Old approach: [$MESSAGE]"
+      - name: Use case
+        env:
+          MESSAGE: ${{ case(github.ref_name == 'contexts', '', 'Default message') }}
+        run: |
+          echo "Using case: [$MESSAGE]"

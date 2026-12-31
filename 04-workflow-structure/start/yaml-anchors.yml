@@ -1,0 +1,42 @@
+name: YAML anchors
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/yaml-anchors.yml'
+      - '02-first-workflow/start/**'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: 02-first-workflow/start
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - &get_code
+        name: Get the code
+        uses: actions/checkout@v7
+      - &set_up_node
+        name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - &install
+        name: Install dependencies
+        run: npm ci
+      - name: Run the tests
+        run: npm test
+
+  start:
+    runs-on: ubuntu-latest
+    steps:
+      - *get_code
+      - *set_up_node
+      - *install
+      - name: Start the shop
+        run: npm start

@@ -1,0 +1,45 @@
+name: Missing pieces
+
+on:
+  push:
+    paths:
+      - '.github/workflows/missing-pieces.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  no-code:
+    name: Test without the code
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install dependencies
+        working-directory: 02-first-workflow/start
+        run: npm ci
+
+      - name: Test the shop
+        working-directory: 02-first-workflow/start
+        run: npm test
+
+  wrong-version:
+    name: Use a version that does not exist
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+  not-allowed:
+    name: Run a new script
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create a small script
+        run: echo 'echo "The shop is open"' > open-shop.sh
+
+      - name: Allow the script to run
+        run: chmod +x open-shop.sh
+
+      - name: Run the script
+        run: ./open-shop.sh

@@ -1,0 +1,30 @@
+name: Runner images
+
+on:
+  push:
+    paths:
+      - '.github/workflows/runner-images.yml'
+
+permissions: {}
+
+jobs:
+  look:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-26.04, ubuntu-latest, windows-latest]
+    steps:
+      - name: Show the image
+        shell: bash
+        env:
+          LABEL: ${{ matrix.os }}
+        run: |
+          echo "Label: $LABEL"
+          echo "Image: $ImageOS, version $ImageVersion"
+      - name: Show the tools
+        shell: bash
+        run: |
+          node --version
+          python --version || python3 --version
+          git --version

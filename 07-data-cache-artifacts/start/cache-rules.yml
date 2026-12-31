@@ -1,0 +1,67 @@
+name: Cache rules
+
+on:
+  push:
+    paths:
+      - '.github/workflows/cache-rules.yml'
+
+permissions: {}
+
+cache-mode: none
+
+jobs:
+  save:
+    cache-mode: write-only
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write a price list
+        run: echo "Notebook 5, Pen 1" > prices.txt
+      - name: Save it in the cache
+        uses: actions/cache/save@v6
+        with:
+          path: prices.txt
+          key: prices-${{ github.run_id }}-${{ github.run_attempt }}
+
+  read-only:
+    needs: save
+    cache-mode: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Restore the price list
+        uses: actions/cache/restore@v6
+        with:
+          path: prices.txt
+          key: prices-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Read the list
+        run: |
+          if [ -f prices.txt ]; then
+            cat prices.txt
+          else
+            echo "Cache not available"
+            exit 1
+          fi
+      - name: Create a changed list
+        run: echo "Notebook 5, Pen 2" > prices.txt
+      - name: Try to save the changed list
+        uses: actions/cache/save@v6
+        with:
+          path: prices.txt
+          key: changed-${{ github.run_id }}-${{ github.run_attempt }}
+
+  no-cache:
+    needs: save
+    runs-on: ubuntu-latest
+    steps:
+      - name: Try to restore the price list
+        uses: actions/cache/restore@v6
+        with:
+          path: prices.txt
+          key: prices-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Check the file
+        run: |
+          if [ -f prices.txt ]; then
+            echo "Unexpected cache file"
+            exit 1
+          else
+            echo "No cache file, as expected"
+          fi

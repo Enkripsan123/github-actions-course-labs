@@ -1,0 +1,44 @@
+name: Shells and folders
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/shells-and-folders.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: 02-first-workflow/start
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+      - name: Use the job folder
+        run: |
+          pwd
+          ls
+      - name: Use another folder
+        working-directory: 01-git-basics
+        run: |
+          pwd
+          ls
+      - name: Check a file and save the result
+        run: node --check shop.js | tee result.txt
+      - name: Run a little Python
+        shell: python
+        run: print("Hello from Python")
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Use the default shell
+        run: Write-Output "PowerShell $($PSVersionTable.PSVersion)"
+      - name: Use Bash
+        shell: bash
+        run: echo "Bash $BASH_VERSION"

@@ -1,0 +1,41 @@
+name: Environment levels
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/environment-levels.yml'
+
+permissions:
+  contents: read
+
+env:
+  SHOP_NAME: Tiny Shop
+  LEVEL: workflow
+
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    env:
+      LEVEL: job
+    steps:
+      - name: Read the job value
+        run: echo "$SHOP_NAME uses the $LEVEL value"
+      - name: Read the step value
+        env:
+          LEVEL: step
+        run: echo "$SHOP_NAME uses the $LEVEL value"
+      - name: Read the job value again
+        run: echo "$SHOP_NAME uses the $LEVEL value"
+      - name: Save a value for later
+        run: echo "ORDER_COUNT=5" >> "$GITHUB_ENV"
+      - name: Use the saved value
+        run: echo "We have $ORDER_COUNT orders"
+
+  second:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read the workflow value
+        run: echo "$SHOP_NAME uses the $LEVEL value"
+      - name: Read values GitHub gives us
+        run: echo "$GITHUB_REPOSITORY runs on $RUNNER_OS"

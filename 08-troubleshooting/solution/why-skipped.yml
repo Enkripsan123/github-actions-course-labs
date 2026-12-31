@@ -1,0 +1,33 @@
+name: Why skipped
+
+on:
+  push:
+    paths:
+      - '.github/workflows/why-skipped.yml'
+
+permissions: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test the shop
+        run: echo "All tests passed"
+
+      - name: Show the values
+        env:
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          echo "event_name: $EVENT"
+          echo "ref: $REF"
+          echo "ref_name: $REF_NAME"
+
+  package:
+    needs: test
+    if: github.event_name == 'push' && github.ref_name == 'troubleshooting'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pack the shop
+        run: echo "The shop is packed"
