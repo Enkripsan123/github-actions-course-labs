@@ -14,5 +14,5 @@ jobs:
       - name: A very slow step
         run: sleep 300
       - name: Clean up
-        if: always()
+        if: ${{ !cancelled() }}
         run: sleep 300
