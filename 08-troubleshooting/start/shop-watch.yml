@@ -1,0 +1,21 @@
+name: Shop watch
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '02-first-workflow/start/**'
+
+permissions: {}
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Why did I run?
+        env:
+          EVENT: ${{ github.event_name }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          echo "Event: $EVENT"
+          echo "Branch: $BRANCH"

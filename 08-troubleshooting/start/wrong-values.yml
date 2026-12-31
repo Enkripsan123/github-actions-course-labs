@@ -1,0 +1,48 @@
+name: Wrong values
+
+on:
+  push:
+    paths:
+      - '.github/workflows/wrong-values.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  old-lock-file:
+    name: Install with an old lock file
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 02-first-workflow/start
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Change a version by hand
+        run: npm pkg set dependencies.dayjs=1.11.13
+
+      - name: Install dependencies
+        run: npm ci
+
+  empty-value:
+    name: Read an empty value
+    runs-on: ubuntu-latest
+    steps:
+      - name: Greet the customer
+        env:
+          CUSTOMER: ${{ github.actr }}
+        run: |
+          echo "Hello, $CUSTOMER"
+          test -n "$CUSTOMER"
+
+  weak-token:
+    name: Write without permission
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mark the commit as checked
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+            -f state=success -f context="Shop check" --silent
