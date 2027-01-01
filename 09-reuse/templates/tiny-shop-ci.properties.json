@@ -1,0 +1,5 @@
+{
+  "name": "Tiny Shop CI",
+  "description": "Our standard tests for a Node.js shop",
+  "iconName": "octicon checklist"
+}
