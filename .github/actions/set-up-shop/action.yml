@@ -1,14 +1,45 @@
 name: Set up the shop
-description: Installs Node.js and the packages of Tiny Shop
+description: Gets the code, and installs Node.js and the packages of one shop
+
+inputs:
+  folder:
+    description: The folder of the shop
+    required: true
+  node-version:
+    description: The Node.js version
+    default: '26'
+
+outputs:
+  version:
+    description: The version of the shop
+    value: ${{ steps.shop.outputs.version }}
 
 runs:
   using: composite
   steps:
+    - name: Check the folder
+      env:
+        FOLDER: ${{ inputs.folder }}
+      run: |
+        if [ -z "$FOLDER" ]; then
+          echo "::error::Please give this action a folder."
+          exit 1
+        fi
+      shell: bash
+    - name: Get the code
+      uses: actions/checkout@v7
     - name: Set up Node.js
       uses: actions/setup-node@v7
       with:
-        node-version: 26
+        node-version: ${{ inputs.node-version }}
     - name: Install dependencies
-      working-directory: 02-first-workflow/start
+      working-directory: ${{ inputs.folder }}
       run: npm ci
+      shell: bash
+    - name: Read the version
+      id: shop
+      working-directory: ${{ inputs.folder }}
+      run: |
+        version=$(node -p "require('./package.json').version")
+        echo "version=$version" >> "$GITHUB_OUTPUT"
       shell: bash
