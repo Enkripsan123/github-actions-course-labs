@@ -1,0 +1,27 @@
+name: Use our action
+
+on:
+  push:
+    paths:
+      - '.github/workflows/use-our-action.yml'
+      - '.github/actions/set-up-shop/**'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up the shop
+        id: setup
+        uses: $/.github/actions/set-up-shop
+        with:
+          folder: 02-first-workflow/start
+      - name: Run the tests
+        working-directory: 02-first-workflow/start
+        run: npm test
+      - name: Show the version
+        env:
+          VERSION: ${{ steps.setup.outputs.version }}
+        run: echo "We tested Tiny Shop $VERSION."
