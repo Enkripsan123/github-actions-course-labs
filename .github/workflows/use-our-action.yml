@@ -16,8 +16,6 @@ jobs:
       - name: Set up the shop
         id: setup
         uses: $/.github/actions/set-up-shop
-        with:
-          folder: 02-first-workflow/start
       - name: Run the tests
         working-directory: 02-first-workflow/start
         run: npm test
