@@ -15,6 +15,10 @@ on:
         description: Start the shop after the tests
         type: boolean
         default: false
+    outputs:
+      version:
+        description: The version of the shop
+        value: ${{ jobs.check.outputs.version }}
 
 permissions:
   contents: read
@@ -22,6 +26,8 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.shop.outputs.version }}
     defaults:
       run:
         working-directory: ${{ inputs.folder }}
@@ -39,3 +45,8 @@ jobs:
       - name: Start the shop
         if: inputs.start-shop
         run: npm start
+      - name: Read the version
+        id: shop
+        run: |
+          version=$(node -p "require('./package.json').version")
+          echo "version=$version" >> "$GITHUB_OUTPUT"

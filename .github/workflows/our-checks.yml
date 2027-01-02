@@ -21,3 +21,14 @@ jobs:
       folder: 02-first-workflow/start
       node-version: '24'
       start-shop: true
+
+  announce:
+    needs: [quick, full]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Announce the version
+        env:
+          VERSION: ${{ needs.full.outputs.version }}
+        run: |
+          test -n "$VERSION"
+          echo "Tiny Shop $VERSION passed all checks."
