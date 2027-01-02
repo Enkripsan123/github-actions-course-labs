@@ -11,3 +11,5 @@ permissions: {}
 jobs:
   report:
     uses: $/.github/workflows/send-report.yml
+    secrets:
+      report-key: ${{ secrets.SHOP_REPORT_KEY }}
