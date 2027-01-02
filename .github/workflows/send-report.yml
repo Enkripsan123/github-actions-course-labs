@@ -1,0 +1,26 @@
+name: Send a report
+
+on:
+  workflow_call:
+    secrets:
+      report-key:
+        description: The key of the report service
+        required: true
+
+permissions: {}
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the key
+        env:
+          REPORT_KEY: ${{ secrets.report-key }}
+        run: |
+          if [ -z "$REPORT_KEY" ]; then
+            echo "::error::The key is empty. Did you create the secret?"
+            exit 1
+          fi
+          echo "The key has arrived."
+      - name: Send the report
+        run: echo "Practice only. We would send the report here."

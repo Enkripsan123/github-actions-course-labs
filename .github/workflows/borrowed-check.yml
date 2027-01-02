@@ -1,0 +1,15 @@
+name: Borrowed check
+
+on:
+  push:
+    paths:
+      - '.github/workflows/borrowed-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  shop:
+    uses: enkripsan1/github-actions-course-labs/.github/workflows/shared-shop-check.yml@68e6e5ab6a18591e41d9ed766440f640655c229e
+    with:
+      folder: 02-first-workflow/start
