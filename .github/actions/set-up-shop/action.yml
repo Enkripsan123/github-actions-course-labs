@@ -11,3 +11,4 @@ runs:
     - name: Install dependencies
       working-directory: 02-first-workflow/start
       run: npm ci
+      shell: bash
