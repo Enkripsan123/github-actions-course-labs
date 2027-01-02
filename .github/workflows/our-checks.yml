@@ -13,7 +13,7 @@ jobs:
   quick:
     uses: $/.github/workflows/check-shop.yml
     with:
-      folders: 02-first-workflow/start
+      folder: 02-first-workflow/start
 
   full:
     uses: $/.github/workflows/check-shop.yml
