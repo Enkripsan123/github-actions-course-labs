@@ -1,0 +1,13 @@
+name: Weekly report
+
+on:
+  push:
+    paths:
+      - '.github/workflows/weekly-report.yml'
+      - '.github/workflows/send-report.yml'
+
+permissions: {}
+
+jobs:
+  report:
+    uses: $/.github/workflows/send-report.yml
